@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет продавца на Kaspi</title>
+<meta name="claude:search" content="Страница проекта: личный кабинет продавца на Kaspi, который переносит заказы местной доставки на доску Trello и показывает аналитику спроса. Есть скринкаст и демо с вымышленными заказами.">
+<meta name="description" content="Сервис забирает заказы магазина по API, сам создаёт карточки доставки в Trello и показывает, какие товары дают выручку.">
+<meta property="og:title" content="Кабинет продавца на Kaspi">
+<meta property="og:description" content="Заказы сами попадают на доску доставки.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Заказы из Kaspi сами попадают на доску доставки</h1>
+    <p>Личный кабинет для продавца: забирает заказы по API, создаёт карточки в Trello и показывает, на каких товарах держится выручка.</p>
+    <nav aria-label="Разделы"><a class="button" href="#demo">Попробовать демо</a><a href="#video">Скринкаст, 2:12</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="problem">
+    <h2>Вместо скриншотов у курьера общая доска</h2>
+    <p class="soft">Раньше заказы вели в приложении магазина, а доступ к нему был только у менеджера. Курьеру пересылали скриншоты заказов, и, когда заказов становилось много, доставку не получалось организовать эффективно.</p>
+    <p class="soft">Я придумал связать Kaspi-магазин и Trello через свой сервис. Теперь курьер сам видит заказы на доске. Сервисом пользуется наш семейный магазин.</p>
+  </section>
+
+  <section id="demo" class="wrap">
+    <div class="head">
+      <div><h2>Что происходит с новым заказом</h2><p class="soft">Все магазины, товары, адреса и суммы здесь вымышлены. Демо повторяет логику сервиса, но к Kaspi и Trello не подключается.</p></div>
+      <button class="button" id="add" type="button">Пришёл новый заказ</button>
+    </div>
+    <p class="event" id="event" role="status">Нажмите кнопку: заказ появится в кабинете, а местная доставка сразу попадёт на доску.</p>
+    <div class="flow">
+      <div class="panel">
+        <div class="bar"><h3>Кабинет, заказы</h3><label>Доставка <select id="type"><option value="">Все</option><option value="local">Местная</option><option value="region">По региону</option><option value="pickup">Самовывоз</option></select></label></div>
+        <ul id="orders" class="orders"></ul>
+      </div>
+      <div class="panel board">
+        <div class="bar"><h3>Доска Trello</h3></div>
+        <div class="columns" id="columns"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="analytics">
+    <div class="head">
+      <div><h2>На чём держатся продажи</h2><p class="soft" id="pareto-text"></p></div>
+      <div class="switch" role="group" aria-label="Считать"><button type="button" data-by="sum" aria-pressed="true">По выручке</button><button type="button" data-by="count" aria-pressed="false">По количеству</button></div>
+    </div>
+    <div id="pareto" class="pareto"></div>
+    <p class="soft small">Данные вымышлены. В самом сервисе можно выбрать период от 1 до 8 недель и бренд, посмотреть отмены, свежесть спроса и таблицу с ценами.</p>
+  </section>
+
+  <section class="wrap" id="video">
+    <h2>Сервис в работе</h2>
+    <p class="soft">Вход, уведомления, список заказов, доска, аналитика и карточка в Trello. Запись без звука. Данные магазина и покупателей закрыты.</p>
+    <video controls preload="none" playsinline poster="poster.jpg" width="1872" height="908">
+      <source src="demo.mp4" type="video/mp4">
+      Браузер не показывает видео. <a href="demo.mp4">Скачать скринкаст</a>
+    </video>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>Как устроено</h2>
+    <dl>
+      <div><dt>Подключение</dt><dd>Магазин подключается по API-ключу Kaspi. Кабинет показывает, что ключ активен, и предупреждает, когда он перестаёт работать.</dd></div>
+      <div><dt>Синхронизация</dt><dd>Заказы загружаются автоматически. О каждой новой карточке приходит уведомление в кабинет.</dd></div>
+      <div><dt>Карточка доставки</dt><dd>В ней адрес, товар, сумма, имя клиента и ссылка на адрес в 2ГИС. Карточку можно перенести в колонку с нужной датой.</dd></div>
+      <div><dt>Запуск</dt><dd>Сервис работает локально в Docker, поэтому здесь показаны запись и демо.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><p>Проект Yergazy Sabyrzhanuly. Не связан с Kaspi.kz и Trello.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
